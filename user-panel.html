@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Shokofeh Online Book Store">
+
+    <meta name="keywords" content="Books">
+
+    <meta name="author" content="Bahar Hejazi">
+
+    <title>Shokofeh | Online Book Store</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- Page Loader -->
+
+    <div id="loader">
+
+        <div class="spinner-border text-primary" role="status">
+
+        </div>
+
+    </div>
+<!-- ===========================
+TOP BAR
+============================ -->
+
+    <div class="top-bar">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 text-lg-start text-center">
+
+                    <i class="bi bi-telephone-fill"></i>
+
+                    +98 912 345 6789
+
+                    &nbsp;&nbsp;
+
+                    <i class="bi bi-envelope-fill"></i>
+
+                    info@shokofeh.com
+
+                </div>
+
+                <div class="col-lg-6 text-lg-end text-center">
+
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+
+                    <a href="#"><i class="bi bi-telegram"></i></a>
+
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- ===========================
+HEADER
+============================ -->
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+
+            <div class="container">
+
+
+                <!-- LOGO -->
+
+                <a class="navbar-brand logo" href="index.html">
+
+                    <i class="bi bi-book-half"></i>
+
+                    <span>Shokofeh</span>
+
+                </a>
+
+
+
+                <!-- MOBILE BUTTON -->
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+
+
+
+                <!-- DESKTOP MENU -->
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto">
+
+                        <!-- HOME -->
+                        <li class="nav-item">
+
+                            <a class="nav-link active" href="index.html">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+                        <!-- BOOKS -->
+                        <li class="nav-item dropdown">
+
+
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+
+                                Books
+
+                            </a>
+                            <ul class="dropdown-menu">
+
+
+                                <li>
+
+                                    <a class="dropdown-item" href="products.html">
+
+                                        All Books
+
+                                    </a>
+
+                                </li>
+                                <li>
+
+                                    <a class="dropdown-item" href="products.html?category=Fantasy">
+
+                                        Fantasy
+
+                                    </a>
+
+                                </li>
+
+
+
+                                <li>
+
+                                    <a class="dropdown-item" href="products.html?category=Science Fiction">
+
+                                        Science Fiction
+
+                                    </a>
+
+                                </li>
+
+
+
+                                <li>
+
+                                    <a class="dropdown-item" href="products.html?category=Dystopian">
+
+                                        Dystopian
+
+                                    </a>
+
+                                </li>
+
+
+
+                                <li>
+
+                                    <a class="dropdown-item" href="products.html?category=YA">
+
+                                        Young Adult
+
+                                    </a>
+
+                                </li>
+
+
+                            </ul>
+
+
+                        </li>
+
+
+
+
+
+
+                        <!-- GUIDE -->
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="buy-guide.html">
+
+                                How To Buy
+
+                            </a>
+
+                        </li>
+
+
+
+
+
+                        <!-- ABOUT -->
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="about.html">
+
+                                About
+
+                            </a>
+
+                        </li>
+
+
+
+
+
+                        <!-- CONTACT -->
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="contact.html">
+
+                                Contact
+
+                            </a>
+
+                        </li>
+
+
+
+                    </ul>
+                </div>
+<!-- SEARCH -->
+
+                <div class="search-box position-relative">
+
+
+                    <input class="form-control" type="search" placeholder="Search books..." id="searchInput">
+
+
+
+                    <div id="searchResults" class="search-results shadow">
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+                <!-- HEADER ACTIONS -->
+
+                <div class="header-actions d-flex align-items-center gap-2 ms-3">
+
+
+
+                    <!-- LOGIN -->
+
+                    <button class="btn btn-primary btn-sm" id="loginBtn" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+
+                        Login
+
+                    </button>
+
+
+
+
+
+                    <!-- REGISTER -->
+
+                    <button class="btn btn-outline-primary btn-sm" id="openRegister" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+
+                        Register
+
+                    </button>
+
+                </div>
+
+
+                    <!-- CART -->
+
+                    <button class="btn btn-light position-relative" id="cartButton" data-bs-toggle="offcanvas"
+                        data-bs-target="#cartOffcanvas">
+
+
+                        <i class="bi bi-cart3"></i>
+
+
+                        <span id="cartCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                            0
+
+                        </span>
+
+
+                    </button>
+                    <!-- WISHLIST -->
+
+
+                    <button class="btn btn-light position-relative" id="wishlistButton" data-bs-toggle="offcanvas"
+                        data-bs-target="#wishlistSidebar">
+
+
+                        <i class="bi bi-heart"></i>
+
+
+                        <span id="wishlistCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                            0
+
+                        </span>
+
+
+                    </button>
+                    <!-- USER PROFILE AFTER LOGIN -->
+
+
+                    <div class="dropdown user-profile d-none" id="userProfile">
+
+
+                        <button class="btn dropdown-toggle" data-bs-toggle="dropdown">
+
+
+                            <img src="images/user.png" class="rounded-circle" width="35" height="35" alt="User avatar">
+
+
+                            <span id="userName">
+
+                                Bahar
+
+                            </span>
+
+
+                        </button>
+
+
+
+
+                        <ul class="dropdown-menu">
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="user-panel.html">
+
+                                    My Profile
+
+                                </a>
+
+                            </li>
+
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="user-panel.html#orders">
+
+                                    Orders
+
+                                </a>
+
+                            </li>
+
+
+
+                            <li>
+
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+
+
+                                    <i class="bi bi-box-arrow-right"></i>
+
+                                    Logout
+
+
+                                </a>
+
+                            </li>
+
+
+
+                        </ul>
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            
+
+        </nav>
+
+
+        </header>
+
+        <!-- ===========================
+OFFCANVAS MENU
+============================ -->
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+
+            <div class="offcanvas-header">
+
+                <h5 class="offcanvas-title">
+
+                    Shokofeh
+
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="offcanvas">
+
+                </button>
+
+            </div>
+
+            <div class="offcanvas-body">
+
+                <div class="list-group">
+
+                    <a href="index.html" class="list-group-item list-group-item-action">
+
+                        Home
+
+                    </a>
+
+                    <a href="products.html" class="list-group-item list-group-item-action">
+
+                        All Books
+
+                    </a>
+
+                    <a href="products.html?category=Fantasy" class="list-group-item list-group-item-action">
+
+                        Fantasy
+
+                    </a>
+
+                    <a href="products.html?category=Science Fiction" class="list-group-item list-group-item-action">
+
+                        Science Fiction
+
+                    </a>
+                    <a href="products.html?category=YA" class="list-group-item list-group-item-action">
+
+                        Young Adult (YA)
+
+
+                    </a>
+
+                    <a href="products.html?category=Dystopian" class="list-group-item list-group-item-action">
+
+                        Dystopian
+
+                    </a>
+                    <a href="about.html" class="list-group-item list-group-item-action">
+
+                        about
+
+                    </a>
+                    <a href="contact.html" class="list-group-item list-group-item-action">
+
+                        Contact
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <main id="main">
+
+    <section class="py-5">
+
+
+        <div class="container">
+
+
+            <div class="row g-4">
+
+
+
+                <!-- SIDEBAR -->
+
+
+                <div class="col-lg-3">
+
+
+                    <div class="glass-card p-4 text-center">
+
+
+
+                        <img src="images/user.png" class="rounded-circle mb-3" width="100" height="100" alt="Profile picture">
+
+
+
+                        <h4>
+
+                            Bahar
+
+                        </h4>
+
+
+                        <p class="text-secondary">
+
+                            bahar@example.com
+
+                        </p>
+
+
+
+                        <hr>
+
+
+
+                        <div class="list-group">
+
+
+                            <a href="#" class="list-group-item list-group-item-action active panel-btn"
+                                data-panel="profile">
+
+                                <i class="bi bi-person"></i>
+
+                                Profile
+
+                            </a>
+
+
+
+                            <a href="#" class="list-group-item list-group-item-action panel-btn" data-panel="orders">
+
+                                <i class="bi bi-bag"></i>
+
+                                Orders
+
+                            </a>
+
+
+
+
+                            <a href="wishlist.html" class="list-group-item list-group-item-action">
+
+                                <i class="bi bi-heart"></i>
+
+                                Wishlist
+
+                            </a>
+
+
+
+
+                            <a href="#" class="list-group-item list-group-item-action panel-btn" data-panel="addresses">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                Addresses
+
+                            </a>
+
+
+
+
+                            <a href="#" class="list-group-item list-group-item-action panel-btn" data-panel="settings">
+
+                                <i class="bi bi-gear"></i>
+
+                                Settings
+
+                            </a>
+
+
+
+
+                            <a href="#" class="list-group-item list-group-item-action text-danger">
+
+                                <i class="bi bi-box-arrow-right"></i>
+
+                                Logout
+
+                            </a>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+                <!-- CONTENT -->
+
+
+                <div class="col-lg-9">
+
+
+
+                    <!-- Welcome -->
+
+
+                    <div class="glass-card p-4 mb-4">
+
+
+                        <h2>
+
+                            Welcome back, Bahar 👋
+
+                        </h2>
+
+
+                        <p class="text-secondary">
+
+                            Manage your account, orders and saved books from here.
+
+                        </p>
+
+
+                    </div>
+
+
+
+
+
+
+                    <!-- Statistics -->
+
+
+                    <div class="row g-3 mb-4">
+
+
+
+                        <div class="col-md-4">
+
+
+                            <div class="glass-card p-4 text-center">
+
+
+                                <i class="bi bi-bag fs-1 text-primary"></i>
+
+
+                                <h3>
+
+                                    0
+
+                                </h3>
+
+
+                                <p>
+
+                                    Orders
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                        <div class="col-md-4">
+
+
+                            <div class="glass-card p-4 text-center">
+
+
+                                <i class="bi bi-heart fs-1 text-danger"></i>
+
+
+                                <h3>
+
+                                    0
+
+                                </h3>
+
+
+                                <p>
+
+                                    Wishlist
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                        <div class="col-md-4">
+
+
+                            <div class="glass-card p-4 text-center">
+
+
+                                <i class="bi bi-book fs-1 text-success"></i>
+
+
+                                <h3>
+
+                                    0
+
+                                </h3>
+
+
+                                <p>
+
+                                    Books Purchased
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+
+                    <!-- Profile Information -->
+
+
+                    <div class="glass-card p-4 user-panel-section" id="profilePanel">
+
+                        <h3>
+
+                            Personal Information
+
+                        </h3>
+                        <div class="glass-card p-4 user-panel-section d-none" id="ordersPanel">
+
+
+                            <h3>
+
+                                My Orders
+
+                            </h3>
+
+
+                            <hr>
+
+
+                            <div class="text-center py-5">
+
+
+                                <i class="bi bi-bag-x fs-1 text-secondary"></i>
+
+
+                                <h5 class="mt-3">
+
+                                    No orders yet
+
+                                </h5>
+
+
+                                <p class="text-secondary">
+
+                                    Your purchased books will appear here.
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+                        <div class="glass-card p-4 user-panel-section d-none" id="addressesPanel">
+
+
+                            <h3>
+
+                                My Addresses
+
+                            </h3>
+
+
+                            <hr>
+
+
+                            <button class="btn btn-primary">
+
+                                Add New Address
+
+                            </button>
+
+
+                        </div>
+                        <div class="glass-card p-4 user-panel-section d-none" id="settingsPanel">
+
+
+                            <h3>
+
+                                Settings
+
+                            </h3>
+
+
+                            <hr>
+
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input" type="checkbox" checked>
+
+
+                                <label class="form-check-label">
+
+                                    Email Notifications
+
+                                </label>
+
+
+                            </div>
+
+
+                        </div>
+
+                        <hr>
+
+
+
+                        <div class="row g-3">
+
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+
+                                    Full Name
+
+                                </label>
+
+
+                                <input class="form-control" value="Bahar">
+
+
+                            </div>
+
+
+
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+
+                                    Email
+
+                                </label>
+
+
+                                <input class="form-control" value="bahar@example.com">
+
+
+                            </div>
+
+
+
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+
+                                    Phone
+
+                                </label>
+
+
+                                <input class="form-control">
+
+                            </div>
+
+
+
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+
+                                    City
+
+                                </label>
+
+
+                                <input class="form-control">
+
+                            </div>
+
+
+
+
+                        </div>
+
+
+
+                        <button class="btn btn-primary mt-4">
+
+                            Save Changes
+
+                        </button>
+
+
+                    </div>
+
+
+
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+    </main>
+
+<!-- ========================================
+FOOTER
+======================================== -->
+
+<footer class="footer pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row g-5">
+
+            <!-- About -->
+
+            <div class="col-lg-4">
+
+                <h3 class="footer-logo">
+
+                    Shokofeh
+
+                </h3>
+
+                <p>
+
+                    Shokofeh is a modern online bookstore offering thousands of books in programming,
+                    novels,
+                    science, history and many more.
+
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5>
+
+                    Quick Links
+
+                </h5>
+
+                <ul class="list-unstyled">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="products.html">Products</a></li>
+
+                    <li><a href="about.html">About</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Categories -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5>
+
+                    Categories
+
+                </h5>
+
+                <ul class="list-unstyled">
+
+                    <li><a href="products.html?category=Fantasy">Fantasy</a></li>
+
+                    <li><a href="products.html?category=Science Fiction">Science Fiction</a></li>
+
+                    <li><a href="products.html?category=Dystopian"> Young Adult (YA)</a></li>
+
+                    <li><a href="products.html?category=YA">Dystopian</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="col-lg-3">
+
+                <h5>
+
+                    Contact Us
+
+                </h5>
+
+                <p>
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    Mashhad, Iran
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-envelope"></i>
+
+                    info@shokofeh.com
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-telephone"></i>
+
+                    +98 51 12345678
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p class="mb-0">
+
+                © 2026 Shokofeh Book Store. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+    <div id="loginToast" class="toast align-items-center text-bg-success border-0" role="alert">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                <i class="bi bi-check-circle-fill me-2"></i>
+
+                Login Successful. Welcome Back!
+
+            </div>
+
+            <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Login / Register Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header border-0 pb-0">
+
+                            <ul class="nav nav-pills nav-justified w-100" id="loginTabs" role="tablist">
+
+                                <li class="nav-item">
+
+                                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loginTab">
+
+                                        Login
+
+                                    </button>
+
+                                </li>
+
+                                <li class="nav-item">
+
+                                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#registerTab">
+
+                                        Register
+
+                                    </button>
+
+                                </li>
+
+                            </ul>
+
+                            <button class="btn-close ms-3" data-bs-dismiss="modal">
+
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="tab-content">
+
+                                <!-- LOGIN -->
+
+                                <div class="tab-pane fade show active" id="loginTab">
+
+<!-- ========================================
+LOGIN MODAL
+======================================== -->
+
+
+                                    <form id="loginForm">
+
+                                        <div class="mb-3">
+
+                                            <label>Username</label>
+
+                                            <input id="loginUsername" type="text" class="form-control"
+                                                placeholder="Username">
+
+
+                                        </div>
+
+                                        <div class="mb-3">
+
+                                            <label>Password</label>
+
+                                            <input id="loginPassword" type="password" class="form-control"
+                                                placeholder="Password">
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+
+                                            <div class="form-check">
+
+                                                <input class="form-check-input" type="checkbox">
+
+                                                <label class="form-check-label">
+
+                                                    Remember me
+
+                                                </label>
+
+                                            </div>
+
+                                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotModal"
+                                                data-bs-dismiss="modal">
+
+                                                Forgot Password?
+
+                                            </a>
+
+                                        </div>
+
+                                        <button class="btn btn-primary w-100 mt-4">
+
+                                            Login
+
+                                        </button>
+                                        <p id="loginError" class="text-danger mt-3 d-none">
+
+                                            Username or Password is incorrect.
+
+                                        </p>
+                                    </form>
+
+                                </div>
+
+
+
+                                <!-- REGISTER -->
+
+                                <div class="tab-pane fade" id="registerTab">
+
+
+<!-- ========================================
+REGISTER MODAL
+======================================== -->
+
+                                    <form class="row g-3" data-demo-message="Registration is a front-end demo: no account was created.">
+
+                                        <div class="col-md-6">
+                                            <label>First Name</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Last Name</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Username</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Email</label>
+                                            <input type="email" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Password</label>
+                                            <input type="password" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Confirm Password</label>
+                                            <input type="password" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Phone Number</label>
+                                            <input type="tel" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Birth Date</label>
+                                            <input type="date" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label>Gender</label>
+
+                                            <select class="form-select">
+
+                                                <option>Female</option>
+
+                                                <option>Male</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+                                            <label>Country</label>
+
+                                            <input type="text" class="form-control">
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+                                            <label>City</label>
+
+                                            <input type="text" class="form-control">
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+                                            <label>Postal Code</label>
+
+                                            <input type="text" class="form-control">
+
+                                        </div>
+
+                                        <div class="col-12">
+
+                                            <label>Address</label>
+
+                                            <textarea class="form-control"></textarea>
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+                                            <label>Favorite Category</label>
+
+                                            <select class="form-select">
+
+                                                <option>Programming</option>
+
+                                                <option>Novel</option>
+
+                                                <option>Science</option>
+
+                                                <option>History</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-6 d-flex align-items-end">
+
+                                            <div class="form-check">
+
+                                                <input class="form-check-input" type="checkbox">
+
+                                                <label class="form-check-label">
+
+                                                    I accept Terms & Conditions
+
+                                                </label>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-12">
+
+                                            <button class="btn btn-primary w-100">
+
+                                                Create Account
+
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+<button id="backToTop" class="btn btn-primary">
+
+    <i class="bi bi-arrow-up"></i>
+
+</button>
+<!-- Product Modal -->
+
+<div class="modal fade" id="productModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h4 id="modalTitle"></h4>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <div class="col-md-5">
+
+                        <img id="modalImage" class="img-fluid rounded" src="" alt="">
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <span class="badge bg-primary mb-3" id="modalCategory">
+                        </span>
+
+                        <h3 class="text-primary" id="modalPrice">
+                        </h3>
+
+                        <p>
+
+                            <strong>Author:</strong>
+
+                            <span id="modalAuthor"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Publisher:</strong>
+
+                            <span id="modalPublisher"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Pages:</strong>
+
+                            <span id="modalPages"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Language:</strong>
+
+                            <span id="modalLanguage"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Rating:</strong>
+
+                            <span id="modalRating"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Status:</strong>
+
+                            <span id="modalStock" class="badge bg-success">
+                            </span>
+
+                        </p>
+                        <div class="quantity-control">
+
+                            <button id="minusQty">−</button>
+
+                            <input id="qty" type="number" value="1" min="1">
+
+                            <button id="plusQty">+</button>
+
+                        </div>
+
+                        <hr>
+
+                        <p id="modalDescription"></p>
+                        <div class="d-flex gap-3 mt-4">
+
+                            <button class="btn btn-primary flex-fill" id="modalAddCart">
+
+                                <i class="bi bi-cart-plus"></i>
+
+                                Add To Cart
+
+                            </button>
+
+                            <button class="btn btn-outline-danger" id="modalWishlist">
+
+                                <i class="bi bi-heart wishlist-btn"></i>
+
+                                Wishlist
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= CART OFFCANVAS ================= -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+
+    <div class="offcanvas-header">
+
+        <h4>
+
+            <i class="bi bi-cart3"></i>
+
+            Shopping Cart
+
+        </h4>
+
+        <button class="btn-close" data-bs-dismiss="offcanvas">
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <div id="cartItems">
+
+            <p class="text-muted">
+
+                Your cart is empty.
+
+            </p>
+
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between">
+
+            <strong>Total :</strong>
+
+            <strong id="cartTotal">
+
+                $0.00
+
+            </strong>
+
+        </div>
+        <a href="checkout.html" class="btn btn-primary w-100 py-3 mt-3">
+
+            <i class="bi bi-credit-card"></i>
+
+            Continue to Checkout
+
+        </a>
+
+    </div>
+
+</div>
+<!-- =========================================
+WISHLIST SIDEBAR
+========================================= -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistSidebar">
+
+    <div class="offcanvas-header">
+
+        <h4 class="offcanvas-title">
+
+            <i class="bi bi-heart-fill text-danger"></i>
+
+            My Wishlist
+
+        </h4>
+
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <div id="wishlistItems">
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-heart fs-1 text-secondary"></i>
+
+                <h5 class="mt-3">
+
+                    Your wishlist is empty
+
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
