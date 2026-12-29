@@ -10,5 +10,3 @@
 | انتقال به هاست و ارتقا از نسخه‌ی قبلی | `docs/02-hosting-upgrade.md` |
 | راهنمای مدیر فروشگاه | `docs/03-store-guide.md` |
 | تغییرات و باگ‌ها | `docs/04-changes-bugs.md` |
-| تطبیق با جزوه | `docs/05-course-compliance.md` |
-| گزارش تست و موارد باقی‌مانده | `docs/06-tests-remaining.md` |
