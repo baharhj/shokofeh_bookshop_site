@@ -1,0 +1,21 @@
+# فایل‌های آپلودشده داده‌اند نه کد. فقط فایل عکس ارائه می‌شود.
+# فهرست پوشه نمایش داده نشود و هیچ اسکریپتی اجرا نشود
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pl .py .cgi .sh
+RemoveType .php .phtml .phar
+# همه‌چیز بسته و فقط فایل‌های عکس مجاز
+<FilesMatch ".">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^[^.]+\.(?i:jpg|jpeg|png|webp|gif)$">
+    Require all granted
+</FilesMatch>
+# خاموش کردن PHP در این پوشه
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+# هدرهای محافظتی مرورگر
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Security-Policy "default-src 'none'; sandbox"
+</IfModule>

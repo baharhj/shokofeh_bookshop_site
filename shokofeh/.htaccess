@@ -1,0 +1,51 @@
+# تنظیمات Apache / XAMPP پروژه شکوفه. در ریشه‌ی وب یا زیرپوشه کار می‌کند.
+# فهرست پوشه نمایش داده نشود؛ صفحه‌ی پیش‌فرض index.php است
+Options -Indexes
+DirectoryIndex index.php
+
+# کد منبع، داده‌ها و مستندات هرگز نمایش داده نمی‌شوند
+# جلوگیری از دانلود مستقیم فایل‌های SQL، لاگ، مستندات و تنظیمات
+<FilesMatch "(\.(sql|log|md|sample|gitignore|bak|ini)|^web\.config|^router\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+# قوانین آدرس‌ها
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # بستن پوشه‌های خصوصی
+    RewriteRule (^|/)(config|includes|storage|database|docs|tools|\.git)(/|$) - [F,L]
+    # هر آدرس ناموجود صفحه‌ی 404 طراحی‌شده را می‌گیرد (در زیرپوشه هم کار می‌کند)
+    # آدرس‌های ناموجود صفحه‌ی 404 خود سایت را نشان می‌دهند
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ 404.php [L]
+    # روی هاست واقعی با گواهی SSL، برای اجبار HTTPS خط‌های زیر را فعال کنید:
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# کش کردن عکس، فونت، CSS و جاوااسکریپت در مرورگر
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+# هدر امنیتی
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+# فشرده‌سازی فایل‌های متنی
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json
+</IfModule>

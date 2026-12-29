@@ -1,0 +1,514 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>راهنمای شکوفه</title>
+<style>@font-face{font-family:V;src:url(../assets/vendor/fonts/vazirmatn-arabic-400-normal.woff2)}body{font-family:V,Tahoma,sans-serif;line-height:1.9;max-width:900px;margin:auto;padding:16px;color:#241a3d;background:#faf8ff}
+section{background:#fff;border:1px solid #e6defa;border-radius:16px;padding:8px 20px;margin-bottom:20px;overflow-x:auto}h1,h2{color:#5b34a8}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd3f5;padding:6px 8px;vertical-align:top;text-align:right}
+code,pre{direction:ltr;unicode-bidi:embed;background:#f2eefc;border-radius:6px;padding:1px 4px}pre{display:block;padding:12px;text-align:left;overflow-x:auto}</style></head><body><section><h1>نصب و اجرا روی XAMPP</h1>
+<h2>پیش‌نیاز</h2>
+<ul>
+<li>XAMPP با PHP 8.1 یا بالاتر (تست واقعی فقط با PHP 8.3 انجام شده است).</li>
+<li>افزونه‌های PHP: <code>pdo_mysql</code>، <code>mbstring</code>، <code>fileinfo</code> و <code>gd</code>. در XAMPP اگر <code>gd</code> غیرفعال است، در <code>php.ini</code> علامت <code>;</code> را از ابتدای <code>extension=gd</code> بردارید و Apache را دوباره اجرا کنید. بدون gd تصویرها بررسی می‌شوند ولی کوچک و بازسازی نمی‌شوند.</li>
+<li>ماژول <code>mod_rewrite</code> آپاچی (در XAMPP به‌طور پیش‌فرض فعال است).</li>
+</ul>
+<h2>مراحل</h2>
+<ol>
+<li>پوشه‌ی <code>shokofeh</code> را در <code>C:\xampp\htdocs\</code> کپی کنید.</li>
+<li>در XAMPP Control Panel دکمه‌ی Start را برای <strong>Apache</strong> و <strong>MySQL</strong> بزنید.</li>
+<li><code>http://localhost/phpmyadmin</code> را باز کنید و از سربرگ <strong>Import</strong> فایل <code>database/database.sql</code> را وارد کنید. پایگاه داده‌ی <code>shokofeh</code> و جدول‌ها ساخته می‌شوند. این فایل فقط برای <strong>نصب تازه</strong> است.</li>
+<li>(اختیاری، فقط برای نمایش و آزمایش) فایل <code>database/demo-data.sql</code> را هم Import کنید.</li>
+<li>سایت: <code>http://localhost/shokofeh/</code></li>
+</ol>
+<p>تنظیمات پیش‌فرض با XAMPP (کاربر <code>root</code> بدون رمز) کار می‌کند. اگر تنظیمات شما فرق دارد، <code>config/config.sample.php</code> را با نام <code>config/config.local.php</code> کپی و آن را ویرایش کنید.</p>
+<h2>ساخت مدیر کل</h2>
+<ul>
+<li>اگر داده‌ی نمایشی را وارد نکرده‌اید، <code>http://localhost/shokofeh/admin/setup.php</code> را باز کنید. این صفحه فقط تا وقتی هیچ مدیری وجود ندارد کار می‌کند.</li>
+<li>یا از خط فرمان: <code>C:\xampp\php\php.exe tools\create-admin.php you@example.com Ali Ahmadi</code></li>
+</ul>
+<h2>حساب‌های آزمایشی (فقط با demo-data.sql)</h2>
+<table>
+<thead>
+<tr>
+<th>نقش</th>
+<th>ایمیل</th>
+<th>رمز</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مدیر</td>
+<td>admin@shokofeh.test</td>
+<td>Admin@12345</td>
+</tr>
+<tr>
+<td>فروشنده</td>
+<td>seller@shokofeh.test</td>
+<td>Seller@12345</td>
+</tr>
+<tr>
+<td>فروشنده‌ی دوم</td>
+<td>seller2@shokofeh.test</td>
+<td>Seller2@12345</td>
+</tr>
+<tr>
+<td>خریدار</td>
+<td>customer@shokofeh.test</td>
+<td>Customer@12345</td>
+</tr>
+</tbody>
+</table>
+<p><strong>این رمزها عمومی‌اند. روی سایت واقعی demo-data.sql را وارد نکنید.</strong></p>
+<h2>کدهای تخفیف نمونه</h2>
+<p><code>WELCOME10</code> (ده درصد) و <code>SAVE5</code> (۵ واحد، حداقل خرید ۳۰) فقط در داده‌ی نمایشی وجود دارند.</p>
+<h2>بازیابی رمز روی سیستم خودتان</h2>
+<p>تا ایمیل تنظیم نشده، نامه‌ها در <code>storage/logs/mail.log</code> ذخیره می‌شوند. اگر در <code>config.local.php</code> مقدار <code>app.debug</code> را <code>true</code> بگذارید، لینک بازیابی روی همان کامپیوتر در صفحه هم نشان داده می‌شود.</p>
+<h2>اگر خطا دیدید</h2>
+<ul>
+<li>صفحه‌ی «Something went wrong»: فایل <code>storage/logs/error.log</code> را بخوانید. معمولاً MySQL خاموش است یا مشخصات اتصال اشتباه است.</li>
+<li>آدرس‌ها ۴۰۴ می‌دهند: مطمئن شوید <code>.htaccess</code> کپی شده و <code>AllowOverride All</code> فعال است.</li>
+</ul></section><section><h1>انتقال به هاست واقعی</h1>
+<h2>پیش‌نیاز هاست</h2>
+<p>PHP 8.1+، MySQL 8 یا MariaDB 10.4+، Apache با <code>.htaccess</code> و <code>mod_rewrite</code>، گواهی SSL. (فایل <code>web.config</code> برای IIS گذاشته شده ولی تست نشده است.)</p>
+<h2>مراحل</h2>
+<ol>
+<li>در پنل هاست یک پایگاه داده و کاربر مخصوص با رمز قوی بسازید (از <code>root</code> استفاده نکنید).</li>
+<li>در phpMyAdmin همان پایگاه داده را انتخاب کنید. دو خط <code>CREATE DATABASE</code> و <code>USE</code> را از ابتدای <code>database/database.sql</code> حذف و بعد Import کنید.</li>
+<li>فایل‌ها را در <code>public_html</code> (یا یک زیرپوشه) آپلود کنید.</li>
+<li><code>config/config.sample.php</code> را به <code>config/config.local.php</code> کپی و این‌ها را تنظیم کنید:</li>
+<li><code>app.debug</code> = <code>false</code></li>
+<li><code>app.url</code> = آدرس کامل سایت، مثل <code>https://example.com</code> (برای لینک بازیابی رمز <strong>الزامی</strong> است)</li>
+<li><code>app.setup_key</code> = یک رشته‌ی تصادفی طولانی</li>
+<li><code>db.*</code> = مشخصات پایگاه داده</li>
+<li><code>mail.*</code> = مشخصات SMTP (پایین)</li>
+<li><code>payment.allow_test</code> = <code>false</code> (پرداخت آزمایشی نباید روی سایت واقعی باشد)</li>
+<li>پوشه‌های <code>storage/</code> و <code>uploads/</code> باید برای PHP قابل نوشتن باشند (معمولاً 755 یا 775؛ از 777 استفاده نکنید).</li>
+<li><strong>بلافاصله</strong> <code>https://example.com/admin/setup.php</code> را باز کنید و با کلید بالا مدیر را بسازید.</li>
+<li>SSL را فعال و دو خط اجبار HTTPS را در <code>.htaccess</code> از حالت توضیح خارج کنید.</li>
+<li>بررسی کنید که <code>https://example.com/config/config.local.php</code> و <code>/database/database.sql</code> خطای 403 بدهند.</li>
+</ol>
+<h2>تنظیم ایمیل (نیاز به اطلاعات واقعی شما)</h2>
+<pre><code class="language-php">'mail' =&gt; [
+    'transport' =&gt; 'smtp',
+    'from'      =&gt; 'no-reply@example.com',
+    'from_name' =&gt; 'Shokofeh',
+    'smtp' =&gt; ['host' =&gt; 'mail.example.com', 'port' =&gt; 587, 'encryption' =&gt; 'tls',
+               'username' =&gt; 'no-reply@example.com', 'password' =&gt; '...'],
+],
+</code></pre>
+<p>پورت ۵۸۷ با <code>tls</code> و پورت ۴۶۵ با <code>ssl</code>. بعد از تنظیم، «Forgot password» را با ایمیل خودتان امتحان کنید. ارسال با سرویس واقعی تست نشده است.</p>
+<h2>درگاه پرداخت</h2>
+<p>فعلاً فقط «پرداخت آزمایشی (شبیه‌سازی)» و «پرداخت هنگام تحویل» وجود دارد. برای درگاه واقعی باید کلاسی با رابط <code>PaymentGateway</code> در <code>includes/payment.php</code> نوشته شود. درگاه‌های واقعی معمولاً کاربر را به سایت بانک می‌برند و برمی‌گردانند، پس یک صفحه‌ی بازگشت و <strong>تأیید سمت سرور</strong> هم لازم است؛ این بخش هنوز ساخته نشده است.</p>
+<h2>پشتیبان‌گیری</h2>
+<p>به‌طور منظم از پایگاه داده (Export در phpMyAdmin)، پوشه‌ی <code>uploads/</code> و <code>config/config.local.php</code> نسخه بگیرید.</p>
+<hr />
+<h1>ارتقا از نسخه‌ی قبلی (بدون حذف داده)</h1>
+<ol>
+<li>از پایگاه داده و کل پوشه‌ی سایت پشتیبان بگیرید.</li>
+<li>مقادیر داخل <code>config/config.php</code> قدیمی (اطلاعات پایگاه داده) را یادداشت کنید؛ این فایل عوض می‌شود.</li>
+<li>فایل‌های جدید را جایگزین کنید و پوشه‌ی <code>uploads/</code> قدیمی را نگه دارید.</li>
+<li>اگر تنظیمات شما با پیش‌فرض فرق داشت، آن‌ها را در <code>config/config.local.php</code> بنویسید.</li>
+<li>در phpMyAdmin پایگاه داده‌ی فعلی را انتخاب و <code>database/migrations/002_v2.sql</code> را Import کنید. <code>database.sql</code> را <strong>وارد نکنید</strong>. اجرای دوباره‌ی migration بی‌خطر است.</li>
+<li>مدیر بسازید (<code>admin/setup.php</code> یا <code>tools/create-admin.php</code>).</li>
+</ol>
+<p>نکته: داده‌ی نمونه‌ی نسخه‌ی قدیمی شامل «تعداد فروش» و «امتیاز اولیه»‌ی ساختگی بود. اگر آن داده‌ها در پایگاه شما هست و نمی‌خواهید امتیاز ساختگی نمایش داده شود، پس از پشتیبان‌گیری این دستور را اجرا کنید:</p>
+<pre><code class="language-sql">UPDATE Products SET InitialRating = NULL WHERE InitialRating IS NOT NULL;
+</code></pre></section><section><h1>راهنمای مدیر فروشگاه (بدون نیاز به برنامه‌نویسی)</h1>
+<p>وارد سایت شوید؛ با حساب مدیر مستقیم به <strong>پنل مدیریت</strong> می‌روید. در موبایل، منوی پنل با دکمه‌ی «Administrator menu» باز می‌شود. عنوان‌های سایت انگلیسی‌اند.</p>
+<table>
+<thead>
+<tr>
+<th>کار</th>
+<th>کجا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دیدن وضعیت کلی و فروش</td>
+<td>Dashboard و Reports</td>
+</tr>
+<tr>
+<td>دیدن و پیگیری سفارش‌ها</td>
+<td>Orders</td>
+</tr>
+<tr>
+<td>دیدن پرداخت‌ها</td>
+<td>Transactions</td>
+</tr>
+<tr>
+<td>ویرایش، مخفی‌کردن، حذف یا افزودن کتاب</td>
+<td>Books</td>
+</tr>
+<tr>
+<td>کتاب ویژه در صفحه‌ی اول</td>
+<td>Books ← دکمه‌ی Feature</td>
+</tr>
+<tr>
+<td>دسته‌بندی‌ها</td>
+<td>Categories</td>
+</tr>
+<tr>
+<td>کد تخفیف</td>
+<td>Discounts</td>
+</tr>
+<tr>
+<td>فعال/غیرفعال کردن کاربر، افزودن مدیر</td>
+<td>Users</td>
+</tr>
+<tr>
+<td>فروشنده‌ها</td>
+<td>Sellers</td>
+</tr>
+<tr>
+<td>انتخاب و ترتیب بخش‌های صفحه‌ی اول</td>
+<td>Home page</td>
+</tr>
+<tr>
+<td>اسلایدر و کارت‌های تبلیغاتی</td>
+<td>Banners</td>
+</tr>
+<tr>
+<td>منوی بالای سایت</td>
+<td>Site menu</td>
+</tr>
+<tr>
+<td>متن «درباره‌ی ما»، «راهنمای خرید»، «تماس»</td>
+<td>Pages</td>
+</tr>
+<tr>
+<td>پیام‌های تماس و عضویت خبرنامه</td>
+<td>Messages</td>
+</tr>
+<tr>
+<td>نام فروشگاه، تلفن، مالیات، هزینه‌ی ارسال، واحد پول، اطلاعیه</td>
+<td>Settings</td>
+</tr>
+</tbody>
+</table>
+<h2>نکته‌ها</h2>
+<ul>
+<li><strong>کتاب جدید:</strong> در Books فروشنده را انتخاب کنید و Add book را بزنید. عکس حداکثر ۲ مگابایت (JPG، PNG، WEBP یا GIF).</li>
+<li><strong>تخفیف روی یک کتاب</strong> را فروشنده از صفحه‌ی Discounts خودش می‌گذارد. <strong>کد تخفیف</strong> را مدیر می‌سازد.</li>
+<li><strong>دسته‌ای که کتاب دارد</strong> حذف نمی‌شود؛ آن را مخفی کنید.</li>
+<li><strong>غیرفعال کردن فروشنده</strong> او را بیرون می‌کند و همه‌ی کتاب‌هایش را پنهان می‌کند. فعال‌سازی دوباره آن‌ها را برمی‌گرداند.</li>
+<li><strong>متن صفحه‌ها:</strong> خطی که با <code>##</code> شروع شود تیتر است، <code>-</code> مورد فهرست، و خط خالی پاراگراف جدید.</li>
+<li><strong>لینک منو و بنر:</strong> مثل <code>products.php?discounted=1</code> یا آدرس کامل <code>https://...</code>.</li>
+</ul>
+<h2>مسیر یک سفارش</h2>
+<p>Pending/Paid ← Processing ← Ready to ship ← Shipped (کد رهگیری لازم است) ← Delivered. لغو تا پیش از ارسال ممکن است و کتاب‌ها به انبار برمی‌گردند. خریدار فقط تا وقتی فروشنده آماده‌سازی را شروع نکرده می‌تواند لغو کند.</p>
+<h2>فروشنده</h2>
+<p>در پنل خود: کتاب‌ها (Products)، انبار (Inventory)، سفارش‌ها، گزارش فروش، تخفیف‌ها، اعلان‌ها و مشخصات فروشگاه.</p></section><section><h1>باگ‌های پیدا شده و علت آن‌ها</h1>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>مشکل</th>
+<th>علت ریشه‌ای</th>
+<th>اصلاح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>بعد از ورود صفحه‌ی خطا می‌آمد و با Refresh وارد می‌شدید</td>
+<td><strong>بازتولید شد</strong> روی کد اصلی در زیرپوشه‌ی Apache: ورود از پنجره‌ی Login برای خریدار و فروشنده به <code>/…/…/</code> (مسیر تکراری پوشه) و <strong>۴۰۴</strong> می‌رسید، در حالی که ورود انجام شده بود</td>
+<td>محاسبه‌ی مسیر بازنویسی شد؛ بعد از ورود مستقیم به پنل نقش می‌روید</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ورود در تبی که مدتی باز مانده بود بی‌صدا رد می‌شد</td>
+<td>توکن CSRF منقضی؛ عمر نشست PHP (۲۴ دقیقه) کوتاه‌تر از تنظیم برنامه (۲ ساعت)</td>
+<td>نشست در پوشه‌ی اختصاصی با عمر درست؛ پیام روشن و امکان تلاش دوباره</td>
+</tr>
+<tr>
+<td>3</td>
+<td>بخشی از محتوای پنل بیرون صفحه و بدون اسکرول</td>
+<td><code>body{overflow-x:hidden}</code> هر چیز عریض‌تر از صفحه را می‌برید. روی کد اصلی در تخفیف‌های فروشنده در عرض ۱۰۲۴ حدود ۳۱ پیکسل بریده بود (در آن اندازه‌گیری CSS بیرونی CDN در دسترس نبود)</td>
+<td>چیدمان پنل از نو: ستون‌های <code>min-width:0</code>، جدول‌ها responsive، منوی کشویی موبایل، سایدبار چسبان با اسکرول داخلی</td>
+</tr>
+<tr>
+<td>4</td>
+<td>داده‌ی ساختگی مانند داده‌ی واقعی نشان داده می‌شد (آمار «درباره ما»، فروش و امتیاز اولیه، شمارش معکوس و پیشنهاد غیرواقعی)</td>
+<td>متن و داده‌ی ثابت در کد و SQL</td>
+<td>حذف شد؛ آمار و فهرست‌ها فقط از داده‌ی واقعی</td>
+</tr>
+<tr>
+<td>5</td>
+<td>فایل‌های تکراری SQL، تصویر و CSS</td>
+<td>نسخه‌های قدیمی در پروژه</td>
+<td>یکی شد (پایین)</td>
+</tr>
+</tbody>
+</table>
+<p>این باگ‌ها هنگام ساخت نسخه‌ی جدید پیدا و پیش از تحویل رفع شدند: مقادیر پیش‌فرض تنظیمات فروشگاه خالی خوانده می‌شد (سبد خرید «۰ نسخه» می‌داد)؛ کد وضعیت 419 در Apache به 500 تبدیل می‌شد؛ سرریز چند دکمه و صفحه‌ی 404 در موبایل؛ نبود برچسب برای بعضی فیلدها.</p>
+<p><strong>توجه:</strong> لاگ خطای سیستم خود شما در اختیار نبود. اگر خطایی که می‌دیدید ۴۰۴ نبود، فایل <code>storage/logs/error.log</code> را بفرستید.</p>
+<h1>تغییرات انجام‌شده</h1>
+<p><strong>امنیت و ورود:</strong> Remember Me با توکن هش‌شده، چرخش و انقضای ۳۰ روزه؛ قفل حساب و محدودیت درخواست؛ باطل شدن نشست‌ها پس از تغییر رمز؛ CSP و هدرهای امنیتی؛ صفحه‌ی خطای امن؛ آپلود با بررسی محتوای واقعی و بازسازی تصویر؛ حذف حساب خریدار.</p>
+<p><strong>API:</strong> <code>api/auth.php</code>، <code>cart</code>، <code>wishlist</code>، <code>search</code>، <code>contact</code> با قالب <code>{status,message,data}</code> و کد HTTP مناسب.</p>
+<p><strong>فروشگاه:</strong> فیلتر زبان و ناشر؛ مرتب‌سازی پربازدیدترین؛ کتاب ویژه؛ کوکی ترجیح مرتب‌سازی؛ لغو سفارش توسط خریدار؛ گزارش و نمودار فروش؛ تصویر پروفایل؛ ارسال ایمیل SMTP؛ لایه‌ی درگاه پرداخت.</p>
+<p><strong>مدیریت:</strong> نقش جدید Admin و پنل کامل. نقش فروشنده برای مدیریت کل سایت کافی نبود، چون فروشنده فقط به کالا و سفارش خودش دسترسی دارد.</p>
+<p><strong>طراحی:</strong> سبک Glassmorphism بنفش/یاسی، همه‌ی صفحه‌ها، فونت و آیکون داخل پروژه (بدون CDN)، صفحه‌های 404 و 500.</p>
+<p><strong>پایگاه داده:</strong> جدول‌های RememberTokens، RateLimits، Settings، Banners، MenuItems، Pages؛ ستون‌های جدید؛ ایندکس؛ migration بدون حذف داده.</p>
+<p><strong>فایل‌های خارج‌شده (همه در ZIP اصلی شما موجودند):</strong> <code>database.sql</code> ریشه (تکرار <code>database/database.sql</code>)، <code>images/books.zip</code> (تکرار <code>images/books</code>)، <code>images/logo.png</code>، <code>logo1.png</code>، <code>d749…jpg</code> (بدون استفاده)، <code>docs/legacy-html</code> (سایت ایستای قدیمی)، <code>assets/css/style.css</code> و <code>shop.css</code> (جایگزین با <code>app.css</code>).</p></section><section><h1>تطبیق پروژه با جزوه</h1>
+<p>وضعیت اولیه: ✅ کامل، 🟡 ناقص، ❌ نبود، ⚠️ خراب. «تست» یعنی در تست خودکار بررسی شده است.</p>
+<table>
+<thead>
+<tr>
+<th>مبحث جزوه</th>
+<th>قبل</th>
+<th>اکنون و محل</th>
+<th>تست</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client، Web Server، Backend، Database، API</td>
+<td>✅</td>
+<td>همان معماری؛ Apache + PHP + MySQL</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>XAMPP</td>
+<td>✅</td>
+<td>راهنمای نصب</td>
+<td>روی XAMPP ویندوز تست نشده</td>
+</tr>
+<tr>
+<td>PDO و SQL</td>
+<td>✅</td>
+<td><code>includes/db.php</code>، کوئری‌های آماده</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>بررسی ورود در همه‌ی صفحه‌ها و تغییر Header</td>
+<td>⚠️ (خطای بعد از ورود)</td>
+<td><code>includes/init.php</code>، <code>header.php</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>Session و رفتار بین تب‌ها</td>
+<td>🟡</td>
+<td>هماهنگی خودکار تب‌ها</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>Cookie؛ ترجیح کاربر با عمر مشخص</td>
+<td>❌</td>
+<td>مرتب‌سازی ۳۰ روز در کوکی <code>shk_sort</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>Remember Me، توکن و هش</td>
+<td>❌</td>
+<td>جدول <code>RememberTokens</code> به جای ستون <code>remember</code> در Users (امن‌تر و چند دستگاه)</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>هش رمز عبور</td>
+<td>✅</td>
+<td><code>password_hash</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>رضایت کوکی (همه/ضروری)</td>
+<td>❌</td>
+<td><strong>ساخته نشد، عمداً:</strong> سایت کوکی تبلیغاتی یا آماری ندارد و دکمه‌ی بی‌اثر گمراه‌کننده است. با افزودن ابزار آمار باید ساخته شود</td>
+<td>—</td>
+</tr>
+<tr>
+<td>محتوای محدود به کاربر واردشده (مثال Collapse)</td>
+<td>🟡</td>
+<td>همان منطق در پرداخت، علاقه‌مندی، پنل‌ها و نظر</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>محصولات پویا با حلقه، ریسپانسیو</td>
+<td>✅</td>
+<td><code>book_card</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>پنل کاربر: ثبت، ویرایش، حذف داده، حذف حساب، رهگیری</td>
+<td>🟡 (بدون حذف حساب)</td>
+<td><code>customer/</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>پنل ادمین: محصول، منو، تخفیف، کاربران، فعال/غیرفعال، تراکنش، گزارش، صفحه‌ی اول</td>
+<td>❌ (فقط فروشنده)</td>
+<td><code>admin/</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>جدیدترین (ستون زمان)</td>
+<td>✅</td>
+<td><code>CreatedAt</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>پرفروش‌ترین (تعداد فروش)</td>
+<td>🟡 (داده‌ی نمونه‌ی ساختگی)</td>
+<td>محاسبه از سفارش‌های واقعی</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>محبوب‌ترین (امتیاز)</td>
+<td>🟡</td>
+<td>نظر و علاقه‌مندی واقعی؛ امتیاز ستاره‌ای به جای لایک/دیسلایک</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>پربازدیدترین</td>
+<td>❌</td>
+<td><code>Products.ViewCount</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>محصولات تبلیغاتی به انتخاب ادمین</td>
+<td>❌</td>
+<td>Feature در پنل؛ <strong>دریافت هزینه‌ی تبلیغ پیاده نشده</strong></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>فیلتر و مرتب‌سازی از پایگاه داده (مثال برند/رنگ)</td>
+<td>🟡</td>
+<td>کتاب رنگ ندارد؛ زبان، ناشر، دسته، قیمت، موجودی، تخفیف</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>طراحی جدول: نام جمع، کلید اصلی، طول و نوع، کلید خارجی</td>
+<td>✅</td>
+<td><code>database/database.sql</code></td>
+<td>نصب و ارتقا تست شد</td>
+</tr>
+<tr>
+<td>INNER JOIN</td>
+<td>✅</td>
+<td>گزارش‌ها و سفارش‌ها</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>اعتبارسنجی سه‌لایه (فرم، PHP، جدول)</td>
+<td>🟡</td>
+<td><code>maxlength</code>، توابع <code>v_*</code>، طول ستون‌ها</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>یکسانی name / کلید PHP / ستون؛ id برای JS</td>
+<td>🟡</td>
+<td>name و کلید PHP یکسان‌اند (snake_case)؛ ستون‌ها PascalCase مانند پروژه‌ی اصلی. JS با id و data-attribute کار می‌کند</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>$_POST</code>، <code>$_GET</code>، <code>$_FILES</code></td>
+<td>✅</td>
+<td><code>post()</code>، <code>get()</code>، آپلود</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>JSON.stringify، response.json، json_encode/decode، php://input</td>
+<td>🟡</td>
+<td><code>assets/js/app.js</code>، <code>api_input()</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>fetch، async/await، try/catch، preventDefault</td>
+<td>🟡</td>
+<td><code>app.js</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>trim، checked، نمایش و پاک‌کردن خطای هر فیلد، success، reset</td>
+<td>🟡</td>
+<td><code>validate()</code>، <code>clearErrors()</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>Array.from و map برای چند چک‌باکس</td>
+<td>❌</td>
+<td>فرمی با گروه چک‌باکس چندانتخابی در سمت JS وجود ندارد؛ بخش‌های صفحه‌ی اول با <code>home_sections[]</code> در PHP خوانده می‌شود. این تکنیک <strong>عیناً استفاده نشده</strong> (ارسال JSON با <code>Object.fromEntries</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Loading و جلوگیری از ارسال دوباره</td>
+<td>❌</td>
+<td><code>busy()</code> و <code>data-sending</code></td>
+<td>تا حدی</td>
+</tr>
+<tr>
+<td>FormData و multipart بدون Content-Type دستی</td>
+<td>🟡</td>
+<td>فرم‌های فایل (کتاب، بنر، آواتار) به صورت multipart عادی مرورگر ارسال می‌شوند؛ <code>app.js</code> برای <code>data-api</code> با فایل FormData می‌سازد، ولی فعلاً هیچ صفحه‌ای فایل را با fetch نمی‌فرستد</td>
+<td>مسیر fetch+فایل تست نشده</td>
+</tr>
+<tr>
+<td>بررسی error، اندازه و نوع واقعی فایل؛ move_uploaded_file؛ نام یکتا</td>
+<td>🟡</td>
+<td><code>includes/upload.php</code>؛ نام تصادفی به جای <code>time()</code></td>
+<td>بله</td>
+</tr>
+<tr>
+<td>CRUD و شرط WHERE</td>
+<td>✅</td>
+<td>همه‌ی UPDATE/DELETE شرط دارند</td>
+<td>بله</td>
+</tr>
+<tr>
+<td>phpMyAdmin</td>
+<td>✅</td>
+<td>برای Import</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>دو مورد ❌/🟡 بالا (Array.from/map و آپلود با fetch) را اگر استادتان <strong>نمایش عینی</strong> می‌خواهد بگویید تا اضافه شوند.</p></section><section><h1>گزارش تست</h1>
+<p>محیط: Linux، Apache 2.4.58 (نصب در زیرپوشه)، PHP 8.3.6، MariaDB 10.11، مرورگر Chromium (Playwright).</p>
+<table>
+<thead>
+<tr>
+<th>مجموعه</th>
+<th>نتیجه‌ی آخرین اجرا</th>
+<th>پوشش</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ورود و ثبت‌نام (<code>qa/auth.js</code>)</td>
+<td>۳۱ از ۳۱</td>
+<td>ورود سه نقش، رمز غلط، Refresh، خروج، چند تب، توکن منقضی، Remember Me، ثبت‌نام</td>
+</tr>
+<tr>
+<td>کارکرد (<code>qa/flows.js</code>)</td>
+<td>۶۶ از ۶۶</td>
+<td>محصول، آپلود، فیلتر، مرتب‌سازی، جست‌وجو، سبد، کد تخفیف، سفارش، وضعیت، لغو، نظر، آدرس، رمز، فراموشی رمز، پنل مدیر</td>
+</tr>
+<tr>
+<td>امنیت (<code>qa/security.py</code>)</td>
+<td>۵۴ از ۵۴</td>
+<td>Open redirect، نشست، CSRF، IDOR، تزریق، XSS، فایل‌های خصوصی، هدرها، محدودیت درخواست</td>
+</tr>
+<tr>
+<td>چیدمان (<code>qa/layout.js</code>)</td>
+<td>۳۶ از ۳۶، بدون مشکل</td>
+<td>همه‌ی صفحه‌ها در ۳۲۰، ۳۷۵، ۳۹۰، ۷۶۸، ۱۰۲۴، ۱۳۶۶، ۱۴۴۰، ۱۹۲۰</td>
+</tr>
+</tbody>
+</table>
+<p>بررسی‌های دستی: نصب تازه و ارتقا از پایگاه داده‌ی نسخه‌ی اصلی (تعداد کاربر، کتاب، سفارش و جمع مبالغ بدون تغییر)؛ نصب در ریشه با سرور داخلی PHP؛ ارسال SMTP به <strong>سرور آزمایشی محلی</strong>؛ ابزار ساخت مدیر؛ صفحه‌ی 500 با رمز غلط پایگاه داده.</p>
+<p>در میانه‌ی کار تست‌هایی ناموفق شدند (باگ‌های واقعی که اصلاح شدند، و چند ایراد خود تست یا داده‌ی باقی‌مانده). اعداد بالا پس از اصلاح‌اند.</p>
+<h2>تست نشده</h2>
+<ul>
+<li>XAMPP روی ویندوز، IIS، Nginx، MySQL 8</li>
+<li>Firefox، Safari و دستگاه واقعی</li>
+<li>HTTPS (کوکی Secure و HSTS)</li>
+<li>سرویس ایمیل واقعی و STARTTLS/SSL</li>
+<li>بار و ترافیک زیاد، تست نفوذ مستقل، ممیزی کامل دسترس‌پذیری با صفحه‌خوان</li>
+</ul>
+<h1>موارد باقی‌مانده و پیش‌نیاز استقرار</h1>
+<ol>
+<li><strong>درگاه پرداخت واقعی</strong> (قرارداد و مستندات بانک/درگاه + کدنویسی بازگشت و تأیید)</li>
+<li><strong>SMTP واقعی</strong></li>
+<li>دامنه، هاست، SSL و مقداردهی <code>config.local.php</code></li>
+<li>حذف داده و حساب‌های نمایشی</li>
+<li>متن‌های واقعی «درباره»، «تماس»، شرایط و قوانین، و اطلاعات تماس</li>
+<li>بعضی کتاب‌های داده‌ی نمونه نویسنده ندارند («Author not specified»)</li>
+<li>رابط سایت انگلیسی و چپ‌به‌راست است؛ ترجمه‌ی کامل فارسی انجام نشده</li>
+<li>تأیید ایمیل هنگام ثبت‌نام و ورود دومرحله‌ای وجود ندارد</li>
+<li>بررسی حقوق استفاده از تصاویر جلد کتاب‌ها پیش از فروش تجاری</li>
+</ol></section></body></html>
